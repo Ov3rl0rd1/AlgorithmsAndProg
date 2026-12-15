@@ -60,7 +60,7 @@ class LLRBTree:
 
         if self._is_red(node.right) and not self._is_red(node.left):
             node = self._rotate_left(node)
-        if self._is_red(node.left) and not self._is_red(node.left.left): #
+        if self._is_red(node.left) and self._is_red(node.left.left):
             node = self._rotate_right(node)
         if self._is_red(node.left) and self._is_red(node.right):
             self._flip_colors(node)
