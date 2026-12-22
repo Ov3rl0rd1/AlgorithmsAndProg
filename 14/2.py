@@ -108,7 +108,6 @@ class RBTree:
         if target is None:
             return False
 
-        # Если у узла два потомка, переносим ключ последователя и удаляем последователя
         if target.left is not None and target.right is not None:
             successor = self._minimum(target.right)
             target.key = successor.key
@@ -135,33 +134,33 @@ class RBTree:
             if node is parent.left:
                 sibling = parent.right
 
-                # Случай 4: брат B красный -> поворот F вокруг B, перекраска F и B
+                # 4: брат B красный
                 if self._color(sibling) == RED:
                     sibling.color = BLACK
                     parent.color = RED
                     self._rotate_left(parent)
                     sibling = parent.right
 
-                # Случаи 1 и 5: брат B и оба его потомка черные
+                # 1 и 5: брат B и оба его потомка черные
                 if self._color(sibling.left) == BLACK and self._color(sibling.right) == BLACK:
                     sibling.color = RED
                     if self._color(parent) == RED:
-                        # Случай 1: отец F красный -> перекраска F и B завершает балансировку
+                        # 1: отец F красный
                         parent.color = BLACK
                         break
-                    # Случай 5: все узлы комбинации черные -> подъем вверх
+                    # 5: все узлы комбинации черные
                     node = parent
                     parent = node.parent
                     continue
 
-                # Случай 3: брат B черный, дальний потомок CR черный, ближний CL красный
+                # 3: брат B черный, дальний потомок CR черный, ближний CL красный
                 if self._color(sibling.right) == BLACK:
                     sibling.left.color = BLACK
                     sibling.color = RED
                     self._rotate_right(sibling)
                     sibling = parent.right
 
-                # Случай 2: брат B черный, дальний потомок CR красный
+                # 2: брат B черный, дальний потомок CR красный
                 sibling.color = parent.color
                 parent.color = BLACK
                 sibling.right.color = BLACK
@@ -170,14 +169,14 @@ class RBTree:
             else:
                 sibling = parent.left
 
-                # Случай 4 (симметричный)
+                # 4
                 if self._color(sibling) == RED:
                     sibling.color = BLACK
                     parent.color = RED
                     self._rotate_right(parent)
                     sibling = parent.left
 
-                # Случаи 1 и 5 (симметричные)
+                # 1 и 5
                 if self._color(sibling.left) == BLACK and self._color(sibling.right) == BLACK:
                     sibling.color = RED
                     if self._color(parent) == RED:
@@ -187,14 +186,14 @@ class RBTree:
                     parent = node.parent
                     continue
 
-                # Случай 3 (симметричный)
+                # 3
                 if self._color(sibling.left) == BLACK:
                     sibling.right.color = BLACK
                     sibling.color = RED
                     self._rotate_left(sibling)
                     sibling = parent.left
 
-                # Случай 2 (симметричный)
+                # 2
                 sibling.color = parent.color
                 parent.color = BLACK
                 sibling.left.color = BLACK
@@ -228,7 +227,7 @@ class RBTree:
 
 if __name__ == '__main__':
     values = [41, 48, 31, 34, 24, 19, 29, 25, 28, 26, 30, 54, 47, 51]
-    removals = [47, 29, 28, 41, 19, 31]
+    removals = [47, 29, 28, 41, 19, 31] # 32 32 1 41 2 
 
     tree = RBTree()
     for value in values:
